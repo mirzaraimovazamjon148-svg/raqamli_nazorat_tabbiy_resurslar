@@ -1,0 +1,606 @@
+<html>
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=utf-8">
+<meta name=Generator content="Microsoft Word 15 (filtered)">
+<style>
+<!--
+ /* Font Definitions */
+ @font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+@font-face
+	{font-family:"Segoe UI";
+	panose-1:2 11 5 2 4 2 4 2 2 3;}
+@font-face
+	{font-family:"Segoe UI Symbol";
+	panose-1:2 11 5 2 4 2 4 2 2 3;}
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:10.0pt;
+	margin-left:0in;
+	line-height:115%;
+	font-size:11.0pt;
+	font-family:"Calibri",sans-serif;}
+.MsoChpDefault
+	{font-family:"Calibri",sans-serif;}
+.MsoPapDefault
+	{margin-bottom:8.0pt;
+	line-height:107%;}
+@page WordSection1
+	{size:595.3pt 841.9pt;
+	margin:4.5pt 10.3pt .25in 13.5pt;}
+div.WordSection1
+	{page:WordSection1;}
+-->
+</style>
+
+</head>
+
+<body lang=EN-US style='word-wrap:break-word'>
+
+<div class=WordSection1>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&lt;!DOCTYPE html&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&lt;html lang=&quot;uz&quot;&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&lt;head&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&lt;meta charset=&quot;UTF-8&quot;&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&lt;meta name=&quot;viewport&quot;
+content=&quot;width=device-width, initial-scale=1.0&quot;&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&lt;title&gt;Eco School IoT Dashboard&lt;/title&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&lt;script src=&quot;https://cdn.jsdelivr.net/npm/chart.js&quot;&gt;&lt;/script&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&lt;style&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>body { font-family:'Segoe UI', Arial, sans-serif;
+background:#eef5f1; margin:0; padding:0;}</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>.container { max-width:950px; margin:auto; padding:20px;
+background:white; margin-top:20px; border-radius:12px; box-shadow:0 0 20px
+rgba(0,0,0,0.15);}</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>h2 { text-transform: uppercase; font-weight:bold;
+text-align:center; color: #2e7d32; }</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>.stat { display:flex; justify-content:space-around;
+margin-top:20px; }</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>.stat div { background:#d0f0c0; padding:20px; border-radius:12px;
+text-align:center; width:45%; font-weight:bold; font-size:1.2em; }</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>.summary { margin-top:25px; padding:15px; background:#f9fbe7;
+border-radius:12px; text-align:center; font-size:1.1em; }</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>.summary p { margin:5px 0; font-weight:500; }</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>canvas { margin-top:20px; background:#fff; border-radius:12px;
+padding:10px; }</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>.control { margin-top:25px; background:#fff3e0; padding:20px;
+border-radius:12px; text-align:center; }</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>.control input { width:40%; padding:10px; margin:5px;
+border-radius:8px; border:1px solid #ccc; font-size:1em; }</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>/* 3D tugmalar */</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>.control button { </span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>  padding:12px 25px; border:none; border-radius:8px;
+background:#2e7d32; </span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>  color:white; cursor:pointer; font-weight:bold;
+text-transform:uppercase; </span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>  font-size:1em; box-shadow: 0 4px #1b5e20; transition: all 0.2s
+ease; </span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>}</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>.control button:hover { background:#1b5e20; }</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>.control button:active { transform: translateY(4px); box-shadow: 0
+0 #1b5e20; }</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&nbsp;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>.chart-container { margin-top:30px; display:flex; flex-direction:
+column; gap:30px; }</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&lt;/style&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&lt;/head&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&lt;body&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&nbsp;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&lt;div class=&quot;container&quot;&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&lt;h2&gt;</span><span style='line-height:115%;font-family:"Segoe UI Symbol",sans-serif;
+color:black'>&#127795;</span><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'> MAKTAB RESURSLARINI REAL VAQTDA KUZATISH&lt;/h2&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&nbsp;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&lt;div class=&quot;stat&quot;&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>  &lt;div&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    ELEKTR &lt;br&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    &lt;span id=&quot;electricity&quot;&gt;0
+kWh&lt;/span&gt;&lt;br&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    &lt;small&gt;HISOBLAGICH: &lt;span
+id=&quot;elecCounter&quot;&gt;0&lt;/span&gt; kWh&lt;/small&gt;&lt;br&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    &lt;small&gt;FOYDALANILGAN: &lt;span
+id=&quot;elecUsed&quot;&gt;0&lt;/span&gt; kWh&lt;/small&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>  &lt;/div&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>  &lt;div&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    SUV &lt;br&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    &lt;span id=&quot;water&quot;&gt;0 L&lt;/span&gt;&lt;br&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    &lt;small&gt;HISOBLAGICH: &lt;span
+id=&quot;waterCounter&quot;&gt;0&lt;/span&gt; L&lt;/small&gt;&lt;br&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    &lt;small&gt;FOYDALANILGAN: &lt;span
+id=&quot;waterUsed&quot;&gt;0&lt;/span&gt; L&lt;/small&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>  &lt;/div&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&lt;/div&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&nbsp;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&lt;div class=&quot;summary&quot;&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>  &lt;h3&gt;</span><span style='line-height:115%;font-family:"Segoe UI Symbol",sans-serif;
+color:black'>&#128202;</span><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'> SARF VA XARAJLAR&lt;/h3&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>  &lt;p&gt;ELEKTR: &lt;span
+id=&quot;elecCost&quot;&gt;0&lt;/span&gt; so‘m&lt;/p&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>  &lt;p&gt;SUV: &lt;span
+id=&quot;waterCost&quot;&gt;0&lt;/span&gt; so‘m&lt;/p&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>  &lt;p&gt;&lt;b&gt;JAMI XARAJAT: &lt;span
+id=&quot;totalCost&quot;&gt;0&lt;/span&gt; so‘m&lt;/b&gt;&lt;/p&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&lt;/div&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&nbsp;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&lt;div class=&quot;control&quot;&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&lt;h3&gt;&lt;span
+style=&quot;background-color:powderblue;&quot;&gt;</span><span
+style='line-height:115%;font-family:"Segoe UI Symbol",sans-serif;color:black'>⚙</span><span
+style='line-height:115%;font-family:"Times New Roman",serif;color:black'>
+BOSHQARUV&lt;/span&gt;&lt;/h3&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&lt;input type=&quot;number&quot; id=&quot;electricityInput&quot;
+placeholder=&quot;Elektr hisoblagich (kWh)&quot;&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&lt;input type=&quot;number&quot; id=&quot;waterInput&quot;
+placeholder=&quot;Suv hisoblagich (L)&quot;&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&lt;button
+onclick=&quot;updateCounters()&quot;&gt;YANGILASH&lt;/button&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&lt;/div&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&nbsp;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&lt;div class=&quot;chart-container&quot;&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>  &lt;canvas id=&quot;dailyChart&quot; height=&quot;150&quot;&gt;&lt;/canvas&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>  &lt;canvas id=&quot;monthlyChart&quot;
+height=&quot;150&quot;&gt;&lt;/canvas&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&lt;/div&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&nbsp;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&lt;script&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>// Boshlang'ich resurslar</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>let data = { electricity: 1, water: 1 };</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>let counters = { electricity: 1, water: 1 };</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>const price = { electricity:1800, water:1.2 };</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&nbsp;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>// Kunlik va oylik xarajatlar</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>let dailyLabels = [];</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>let dailyElec = [], dailyWater = [];</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>let monthlyLabels = [];</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>let monthlyElec = [], monthlyWater = [];</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>let currentDay = 1;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&nbsp;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>// Kunlik chart</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>const dailyCtx = document.getElementById('dailyChart').getContext('2d');</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>const dailyChart = new Chart(dailyCtx, {</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    type: 'line',</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    data: { labels:[], datasets:[</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>        { label:'ELEKTR (kWh)', data:[], borderColor:'#ff9800',
+fill:false },</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>        { label:'SUV (L)', data:[], borderColor:'#2196f3',
+fill:false }</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    ]},</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    options:{ responsive:true, animation:{duration:500}, scales:{
+y:{ beginAtZero:true } } }</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>});</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&nbsp;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>// Oylik chart</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>const monthlyCtx =
+document.getElementById('monthlyChart').getContext('2d');</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>const monthlyChart = new Chart(monthlyCtx, {</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    type: 'bar',</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    data: { labels:[], datasets:[</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>        { label:'ELEKTR (kWh)', data:[], backgroundColor:'#ff9800'
+},</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>        { label:'SUV (L)', data:[], backgroundColor:'#2196f3' }</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    ]},</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    options:{ responsive:true, animation:{duration:500}, scales:{
+y:{ beginAtZero:true } } }</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>});</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&nbsp;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>// Update stats va charts</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>function updateStats(){</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    document.getElementById('electricity').innerText =
+data.electricity.toFixed(1)+' kWh';</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    document.getElementById('water').innerText =
+data.water.toFixed(1)+' L';</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    document.getElementById('elecCounter').innerText =
+counters.electricity.toFixed(1);</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    document.getElementById('waterCounter').innerText =
+counters.water.toFixed(1);</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    document.getElementById('elecUsed').innerText =
+(data.electricity-counters.electricity).toFixed(1);</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    document.getElementById('waterUsed').innerText =
+(data.water-counters.water).toFixed(1);</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&nbsp;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    const elecCost =
+Math.round((data.electricity-counters.electricity)*price.electricity);</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    const waterCost =
+Math.round((data.water-counters.water)*price.water);</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    const totalCost = elecCost + waterCost;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&nbsp;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    document.getElementById('elecCost').innerText =
+elecCost.toLocaleString();</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    document.getElementById('waterCost').innerText =
+waterCost.toLocaleString();</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    document.getElementById('totalCost').innerText =
+totalCost.toLocaleString();</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&nbsp;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    // Kunlik chart (har 2s da yangi label)</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    const time = new Date().getHours()+':'+new
+Date().getMinutes();</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    dailyChart.data.labels.push(time);</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>   
+dailyChart.data.datasets[0].data.push(data.electricity-counters.electricity);</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    dailyChart.data.datasets[1].data.push(data.water-counters.water);</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    dailyChart.update();</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&nbsp;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    // Oylik chart: har kun unique label</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    monthlyLabels.push(currentDay+'-kun');</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    monthlyElec.push(data.electricity-counters.electricity);</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    monthlyWater.push(data.water-counters.water);</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    monthlyChart.data.labels = monthlyLabels;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    monthlyChart.data.datasets[0].data = monthlyElec;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    monthlyChart.data.datasets[1].data = monthlyWater;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    monthlyChart.update();</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&nbsp;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    currentDay++;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>}</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&nbsp;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>// Simulyatsiya</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>function simulateIoT(){</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    data.electricity += Math.random()*1.5; </span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    data.water += Math.random()*3;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    updateStats();</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>}</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&nbsp;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>// Boshqaruv</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>function updateCounters(){</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    const
+elecVal=parseFloat(document.getElementById('electricityInput').value);</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    const
+waterVal=parseFloat(document.getElementById('waterInput').value);</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    if(!isNaN(elecVal) &amp;&amp; elecVal&gt;=0)
+counters.electricity=elecVal;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    if(!isNaN(waterVal) &amp;&amp; waterVal&gt;=0)
+counters.water=waterVal;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    updateStats();</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>    alert('</span><span style='line-height:115%;font-family:"Segoe UI Symbol",sans-serif;
+color:black'>✅</span><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'> HISOBLAGICHLAR YANGILANDI!');</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>}</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&nbsp;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>updateStats();</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>simulateIoT();</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>setInterval(simulateIoT,2000);</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&lt;/script&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&nbsp;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&lt;/body&gt;</span></p>
+
+<p class=MsoNormal><span style='line-height:115%;font-family:"Times New Roman",serif;
+color:black'>&lt;/html&gt;</span></p>
+
+</div>
+
+</body>
+
+</html>
